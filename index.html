@@ -1,0 +1,1777 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dairel — Conecta, analiza y actúa sobre tus datos operativos</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0c0c0c;
+    --bg2: #141414;
+    --bg3: #1a1a1a;
+    --surface: #1e1e1e;
+    --border: rgba(255,255,255,0.08);
+    --border2: rgba(255,255,255,0.14);
+    --text: #f0ede8;
+    --text2: #a8a49e;
+    --text3: #6b6760;
+    --accent: #e8e4de;
+    --white: #ffffff;
+    --radius: 12px;
+    --radius-lg: 20px;
+    --radius-xl: 32px;
+    --font-display: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 0 48px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(12,12,12,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 14px;
+    color: var(--text2);
+    text-decoration: none;
+    transition: color 0.2s;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+  }
+
+  .nav-links a:hover { color: var(--text); }
+
+  .btn-nav {
+    padding: 9px 22px;
+    border-radius: 100px;
+    font-size: 14px;
+    font-weight: 500;
+    font-family: var(--font-body);
+    cursor: pointer;
+    transition: all 0.2s;
+    background: var(--white);
+    color: #0c0c0c;
+    border: none;
+    letter-spacing: 0.01em;
+  }
+
+  .btn-nav:hover { background: var(--text); }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    padding-top: 64px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 60px 80px 80px;
+  }
+
+  .hero-tag {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: 28px;
+  }
+
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(48px, 5vw, 72px);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--white);
+    margin-bottom: 28px;
+  }
+
+  .hero-sub {
+    font-size: 16px;
+    color: var(--text2);
+    line-height: 1.7;
+    max-width: 420px;
+    margin-bottom: 48px;
+    font-weight: 300;
+  }
+
+  .btn-group {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    padding: 14px 28px;
+    border-radius: 100px;
+    font-size: 15px;
+    font-weight: 500;
+    font-family: var(--font-body);
+    cursor: pointer;
+    transition: all 0.2s;
+    background: var(--white);
+    color: #0c0c0c;
+    border: none;
+    letter-spacing: 0.01em;
+  }
+
+  .btn-primary:hover { background: var(--text); transform: translateY(-1px); }
+
+  .btn-outline {
+    padding: 14px 28px;
+    border-radius: 100px;
+    font-size: 15px;
+    font-weight: 400;
+    font-family: var(--font-body);
+    cursor: pointer;
+    transition: all 0.2s;
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border2);
+    letter-spacing: 0.01em;
+  }
+
+  .btn-outline:hover { border-color: rgba(255,255,255,0.3); background: rgba(255,255,255,0.04); }
+
+  .hero-right {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 80px 80px 40px;
+  }
+
+  .hero-dashboard {
+    width: 100%;
+    max-width: 540px;
+    background: var(--surface);
+    border: 1px solid var(--border2);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .dashboard-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .dashboard-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+  }
+
+  .dot-red { background: #ff5f57; }
+  .dot-yellow { background: #febc2e; }
+  .dot-green { background: #28c840; }
+
+  .dashboard-title {
+    font-size: 12px;
+    color: var(--text3);
+    margin-left: 8px;
+    font-family: var(--font-body);
+  }
+
+  .dashboard-body {
+    padding: 20px;
+  }
+
+  .dash-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .dash-stat {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+  }
+
+  .dash-stat-label {
+    font-size: 11px;
+    color: var(--text3);
+    margin-bottom: 6px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .dash-stat-value {
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--white);
+    letter-spacing: -0.02em;
+  }
+
+  .dash-stat-delta {
+    font-size: 11px;
+    color: #4ade80;
+    margin-top: 4px;
+  }
+
+  .dash-chart {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+
+  .dash-chart-label {
+    font-size: 11px;
+    color: var(--text3);
+    margin-bottom: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .chart-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 5px;
+    height: 80px;
+  }
+
+  .chart-bar {
+    flex: 1;
+    border-radius: 3px 3px 0 0;
+    background: rgba(255,255,255,0.12);
+    transition: background 0.2s;
+  }
+
+  .chart-bar.active { background: rgba(255,255,255,0.6); }
+  .chart-bar:hover { background: rgba(255,255,255,0.25); }
+
+  .dash-alerts {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .dash-alert {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .alert-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .alert-dot.green { background: #4ade80; }
+  .alert-dot.amber { background: #fbbf24; }
+  .alert-dot.blue { background: #60a5fa; }
+
+  .alert-text { font-size: 12px; color: var(--text2); }
+  .alert-time { font-size: 11px; color: var(--text3); margin-left: auto; }
+
+  /* ─── LOGOS ─── */
+  #logos {
+    padding: 48px 80px;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logos-label {
+    font-size: 12px;
+    color: var(--text3);
+    text-align: center;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+  }
+
+  .logos-grid {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 60px;
+    flex-wrap: wrap;
+  }
+
+  .logo-item {
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text3);
+    letter-spacing: 0.02em;
+    transition: color 0.2s;
+  }
+
+  .logo-item:hover { color: var(--text2); }
+
+  /* ─── SECTION COMMONS ─── */
+  section { padding: 100px 80px; }
+
+  .section-tag {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: 20px;
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(36px, 3.5vw, 56px);
+    font-weight: 300;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: var(--white);
+    margin-bottom: 20px;
+  }
+
+  .section-sub {
+    font-size: 16px;
+    color: var(--text2);
+    line-height: 1.7;
+    max-width: 480px;
+    font-weight: 300;
+  }
+
+  /* ─── PLATAFORMA ─── */
+  #plataforma {
+    background: var(--bg2);
+  }
+
+  .platform-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .platform-features {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    margin-top: 48px;
+  }
+
+  .feature-item {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .feature-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .feature-icon svg {
+    width: 18px;
+    height: 18px;
+    stroke: var(--text2);
+    fill: none;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .feature-text h4 {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--white);
+    margin-bottom: 6px;
+    font-family: var(--font-display);
+  }
+
+  .feature-text p {
+    font-size: 14px;
+    color: var(--text2);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  .platform-visual {
+    position: relative;
+  }
+
+  .pipeline-card {
+    background: var(--surface);
+    border: 1px solid var(--border2);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+  }
+
+  .pipeline-label {
+    font-size: 11px;
+    color: var(--text3);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 20px;
+  }
+
+  .pipeline-nodes {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .pipeline-node {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    cursor: default;
+    transition: border-color 0.2s;
+  }
+
+  .pipeline-node:hover { border-color: var(--border2); }
+
+  .node-status {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .node-status.ok { background: #4ade80; box-shadow: 0 0 6px rgba(74,222,128,0.4); }
+  .node-status.warn { background: #fbbf24; }
+  .node-status.idle { background: var(--text3); }
+
+  .node-name { font-size: 13px; color: var(--text); font-weight: 400; flex: 1; }
+  .node-val { font-size: 12px; color: var(--text3); font-family: 'DM Mono', monospace; }
+
+  /* ─── SOLUCIONES ─── */
+  #soluciones {}
+
+  .solutions-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: end;
+    margin-bottom: 64px;
+  }
+
+  .solutions-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .solution-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.25s, transform 0.25s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .solution-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.02), transparent);
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+
+  .solution-card:hover {
+    border-color: var(--border2);
+    transform: translateY(-3px);
+  }
+
+  .solution-card:hover::after { opacity: 1; }
+
+  .solution-num {
+    font-size: 11px;
+    color: var(--text3);
+    letter-spacing: 0.1em;
+    margin-bottom: 32px;
+    font-family: var(--font-display);
+  }
+
+  .solution-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+  }
+
+  .solution-icon svg {
+    width: 22px;
+    height: 22px;
+    stroke: var(--text2);
+    fill: none;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .solution-card h3 {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--white);
+    margin-bottom: 12px;
+    letter-spacing: -0.02em;
+  }
+
+  .solution-card p {
+    font-size: 14px;
+    color: var(--text2);
+    line-height: 1.65;
+    font-weight: 300;
+    flex: 1;
+  }
+
+  .solution-link {
+    margin-top: 24px;
+    font-size: 13px;
+    color: var(--text2);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.2s;
+  }
+
+  .solution-card:hover .solution-link { color: var(--white); }
+
+  /* ─── INDUSTRIAS ─── */
+  #industrias {
+    background: var(--bg2);
+  }
+
+  .industrias-layout {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .industrias-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-top: 48px;
+  }
+
+  .industria-item {
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.2s;
+  }
+
+  .industria-item:first-child { border-top: 1px solid var(--border); }
+
+  .industria-item h4 {
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text2);
+    transition: color 0.2s;
+  }
+
+  .industria-item.active h4 { color: var(--white); }
+  .industria-item:hover h4 { color: var(--white); }
+
+  .industria-arrow {
+    width: 20px;
+    height: 20px;
+    color: var(--text3);
+    transition: all 0.2s;
+  }
+
+  .industria-item.active .industria-arrow,
+  .industria-item:hover .industria-arrow { color: var(--text); transform: translateX(3px); }
+
+  .industrias-content {
+    background: var(--surface);
+    border: 1px solid var(--border2);
+    border-radius: var(--radius-lg);
+    padding: 40px;
+    min-height: 360px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .industria-panel { display: none; }
+  .industria-panel.active { display: block; }
+
+  .industria-panel h3 {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 400;
+    color: var(--white);
+    margin-bottom: 16px;
+    letter-spacing: -0.02em;
+  }
+
+  .industria-panel p {
+    font-size: 15px;
+    color: var(--text2);
+    line-height: 1.7;
+    font-weight: 300;
+    margin-bottom: 28px;
+  }
+
+  .industria-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tag {
+    padding: 6px 14px;
+    border-radius: 100px;
+    border: 1px solid var(--border2);
+    font-size: 12px;
+    color: var(--text2);
+    background: var(--bg3);
+  }
+
+  /* ─── CASOS DE USO ─── */
+  #casos {
+    padding: 100px 80px;
+  }
+
+  .casos-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 56px;
+  }
+
+  .casos-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .caso-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 36px;
+    transition: border-color 0.25s, transform 0.25s;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .caso-card:hover {
+    border-color: var(--border2);
+    transform: translateY(-2px);
+  }
+
+  .caso-industry {
+    font-size: 11px;
+    color: var(--text3);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .caso-industry::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--text3);
+    flex-shrink: 0;
+  }
+
+  .caso-card h3 {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--white);
+    margin-bottom: 14px;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+
+  .caso-card p {
+    font-size: 14px;
+    color: var(--text2);
+    line-height: 1.65;
+    font-weight: 300;
+    margin-bottom: 28px;
+  }
+
+  .caso-metrics {
+    display: flex;
+    gap: 28px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+  }
+
+  .caso-metric-val {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--white);
+    letter-spacing: -0.03em;
+  }
+
+  .caso-metric-label {
+    font-size: 12px;
+    color: var(--text3);
+    margin-top: 2px;
+  }
+
+  /* ─── STATS BAND ─── */
+  #stats {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 72px 80px;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+  }
+
+  .stat-block {
+    padding: 0 48px;
+    border-right: 1px solid var(--border);
+  }
+
+  .stat-block:first-child { padding-left: 0; }
+  .stat-block:last-child { border-right: none; }
+
+  .stat-number {
+    font-family: var(--font-display);
+    font-size: 56px;
+    font-weight: 300;
+    color: var(--white);
+    letter-spacing: -0.04em;
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+
+  .stat-label {
+    font-size: 14px;
+    color: var(--text2);
+    font-weight: 300;
+    line-height: 1.5;
+  }
+
+  /* ─── EMPRESA ─── */
+  #empresa {
+    background: var(--bg);
+  }
+
+  .empresa-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    align-items: center;
+  }
+
+  .empresa-values {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 48px;
+  }
+
+  .value-item {
+    padding: 24px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+
+  .value-item h4 {
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .value-item p {
+    font-size: 13px;
+    color: var(--text2);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  .team-visual {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .team-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    text-align: center;
+    transition: border-color 0.2s;
+  }
+
+  .team-card:hover { border-color: var(--border2); }
+
+  .team-avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 1px solid var(--border2);
+    margin: 0 auto 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text2);
+  }
+
+  .team-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+
+  .team-role {
+    font-size: 12px;
+    color: var(--text3);
+  }
+
+  /* ─── CTA ─── */
+  #cta {
+    background: var(--white);
+    text-align: center;
+    padding: 120px 80px;
+  }
+
+  #cta .section-title {
+    color: #0c0c0c;
+    font-size: clamp(40px, 4vw, 64px);
+    max-width: 700px;
+    margin: 0 auto 20px;
+  }
+
+  #cta .section-sub {
+    color: #666;
+    margin: 0 auto 48px;
+    text-align: center;
+  }
+
+  #cta .btn-primary {
+    background: #0c0c0c;
+    color: var(--white);
+    padding: 16px 36px;
+    font-size: 16px;
+  }
+
+  #cta .btn-primary:hover { background: #222; }
+
+  #cta .btn-outline {
+    border-color: rgba(0,0,0,0.2);
+    color: #333;
+  }
+
+  #cta .btn-outline:hover { background: rgba(0,0,0,0.04); border-color: rgba(0,0,0,0.35); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    padding: 64px 80px 40px;
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 48px;
+  }
+
+  .footer-brand p {
+    font-size: 14px;
+    color: var(--text3);
+    line-height: 1.6;
+    margin-top: 16px;
+    font-weight: 300;
+    max-width: 280px;
+  }
+
+  .footer-col h5 {
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 20px;
+    letter-spacing: 0.02em;
+  }
+
+  .footer-col ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .footer-col a {
+    font-size: 13px;
+    color: var(--text3);
+    text-decoration: none;
+    transition: color 0.2s;
+    font-weight: 300;
+  }
+
+  .footer-col a:hover { color: var(--text2); }
+
+  .footer-bottom {
+    border-top: 1px solid var(--border);
+    padding-top: 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-copy {
+    font-size: 13px;
+    color: var(--text3);
+    font-weight: 300;
+  }
+
+  .footer-socials {
+    display: flex;
+    gap: 20px;
+  }
+
+  .footer-socials a {
+    font-size: 13px;
+    color: var(--text3);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-socials a:hover { color: var(--text2); }
+
+  /* ─── CONTACTO MODAL ─── */
+  #contacto {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    padding: 100px 80px;
+  }
+
+  .contacto-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    align-items: start;
+  }
+
+  .form-group {
+    margin-bottom: 20px;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 13px;
+    color: var(--text2);
+    margin-bottom: 8px;
+    font-weight: 400;
+  }
+
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%;
+    background: var(--bg3);
+    border: 1px solid var(--border2);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 14px;
+    color: var(--text);
+    font-family: var(--font-body);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus {
+    border-color: rgba(255,255,255,0.3);
+  }
+
+  .form-group textarea { resize: vertical; min-height: 120px; }
+
+  .form-group select {
+    appearance: none;
+    cursor: pointer;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .contacto-info h3 {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--white);
+    margin-bottom: 16px;
+    letter-spacing: -0.02em;
+  }
+
+  .contacto-info p {
+    font-size: 15px;
+    color: var(--text2);
+    line-height: 1.7;
+    font-weight: 300;
+    margin-bottom: 32px;
+  }
+
+  .contact-details {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .contact-detail {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .contact-detail svg {
+    width: 16px;
+    height: 16px;
+    stroke: var(--text3);
+    fill: none;
+    stroke-width: 1.5;
+    flex-shrink: 0;
+  }
+
+  .contact-detail span {
+    font-size: 14px;
+    color: var(--text2);
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Dairel</a>
+  <ul class="nav-links">
+    <li><a href="#plataforma">Plataforma</a></li>
+    <li><a href="#soluciones">Soluciones</a></li>
+    <li><a href="#industrias">Industrias</a></li>
+    <li><a href="#casos">Casos de uso</a></li>
+    <li><a href="#empresa">Empresa</a></li>
+  </ul>
+  <button class="btn-nav" onclick="document.getElementById('contacto').scrollIntoView({behavior:'smooth'})">Contacto</button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <p class="hero-tag">Plataforma</p>
+    <h1 class="hero-title">Conecta, analiza y actúa sobre tus datos operativos</h1>
+    <p class="hero-sub">Integra sensores, sistemas industriales y datos en una plataforma que transforma información en decisiones operativas.</p>
+    <div class="btn-group">
+      <button class="btn-primary">Solicitar demo</button>
+      <button class="btn-outline">Ver soluciones</button>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-dashboard">
+      <div class="dashboard-header">
+        <span class="dashboard-dot dot-red"></span>
+        <span class="dashboard-dot dot-yellow"></span>
+        <span class="dashboard-dot dot-green"></span>
+        <span class="dashboard-title">Panel operativo — Planta Norte</span>
+      </div>
+      <div class="dashboard-body">
+        <div class="dash-stats">
+          <div class="dash-stat">
+            <div class="dash-stat-label">Eficiencia</div>
+            <div class="dash-stat-value">94.2%</div>
+            <div class="dash-stat-delta">▲ 2.1%</div>
+          </div>
+          <div class="dash-stat">
+            <div class="dash-stat-label">Alertas</div>
+            <div class="dash-stat-value">3</div>
+            <div class="dash-stat-delta" style="color: #fbbf24;">▲ activas</div>
+          </div>
+          <div class="dash-stat">
+            <div class="dash-stat-label">Sensores</div>
+            <div class="dash-stat-value">142</div>
+            <div class="dash-stat-delta">▲ online</div>
+          </div>
+        </div>
+        <div class="dash-chart">
+          <div class="dash-chart-label">Producción últimas 12h</div>
+          <div class="chart-bars" id="chartBars"></div>
+        </div>
+        <div class="dash-alerts">
+          <div class="dash-alert">
+            <span class="alert-dot green"></span>
+            <span class="alert-text">Compresor C-04 operando normalmente</span>
+            <span class="alert-time">hace 2m</span>
+          </div>
+          <div class="dash-alert">
+            <span class="alert-dot amber"></span>
+            <span class="alert-text">Temperatura en Zona B supera umbral</span>
+            <span class="alert-time">hace 8m</span>
+          </div>
+          <div class="dash-alert">
+            <span class="alert-dot blue"></span>
+            <span class="alert-text">Nuevo batch iniciado en Línea 3</span>
+            <span class="alert-time">hace 15m</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOGOS -->
+<div id="logos">
+  <p class="logos-label">Empresas que confían en Dairel</p>
+  <div class="logos-grid">
+    <span class="logo-item">Tecnomin</span>
+    <span class="logo-item">IndusPro</span>
+    <span class="logo-item">AgroData</span>
+    <span class="logo-item">NorteEnergy</span>
+    <span class="logo-item">PacificOil</span>
+    <span class="logo-item">MetaFab</span>
+  </div>
+</div>
+
+<!-- PLATAFORMA -->
+<section id="plataforma">
+  <div class="platform-grid">
+    <div>
+      <p class="section-tag">Plataforma</p>
+      <h2 class="section-title">Una plataforma para toda tu operación</h2>
+      <p class="section-sub">Desde la captura de datos de sensores hasta la generación de insights accionables, Dairel unifica cada capa de tu operación en un solo entorno.</p>
+      <div class="platform-features">
+        <div class="feature-item">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2v-4M9 21H5a2 2 0 0 1-2-2v-4m0 0h18"/></svg>
+          </div>
+          <div class="feature-text">
+            <h4>Integración universal</h4>
+            <p>Conecta con OPC-UA, MQTT, Modbus, REST APIs y más de 200 protocolos industriales.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <div class="feature-text">
+            <h4>Análisis en tiempo real</h4>
+            <p>Procesamiento de streams de datos con latencia menor a 50ms y dashboards actualizados en vivo.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+          </div>
+          <div class="feature-text">
+            <h4>Inteligencia predictiva</h4>
+            <p>Modelos de machine learning para anticipar fallas, optimizar producción y reducir costos.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="platform-visual">
+      <div class="pipeline-card">
+        <div class="pipeline-label">Estado del sistema — en vivo</div>
+        <div class="pipeline-nodes">
+          <div class="pipeline-node">
+            <span class="node-status ok"></span>
+            <span class="node-name">Ingesta de sensores</span>
+            <span class="node-val">142 activos</span>
+          </div>
+          <div class="pipeline-node">
+            <span class="node-status ok"></span>
+            <span class="node-name">Stream processing</span>
+            <span class="node-val">48ms avg</span>
+          </div>
+          <div class="pipeline-node">
+            <span class="node-status warn"></span>
+            <span class="node-name">Modelo predictivo B</span>
+            <span class="node-val">entrenando</span>
+          </div>
+          <div class="pipeline-node">
+            <span class="node-status ok"></span>
+            <span class="node-name">API Gateway</span>
+            <span class="node-val">99.98% uptime</span>
+          </div>
+          <div class="pipeline-node">
+            <span class="node-status ok"></span>
+            <span class="node-name">Notificaciones</span>
+            <span class="node-val">3 alertas hoy</span>
+          </div>
+          <div class="pipeline-node">
+            <span class="node-status idle"></span>
+            <span class="node-name">Backup automático</span>
+            <span class="node-val">programado</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUCIONES -->
+<section id="soluciones" style="background: var(--bg);">
+  <div class="solutions-header">
+    <div>
+      <p class="section-tag">Soluciones</p>
+      <h2 class="section-title">Diseñadas para cada desafío operativo</h2>
+    </div>
+    <p class="section-sub">Módulos especializados que se adaptan a los procesos únicos de tu industria, listos para escalar.</p>
+  </div>
+  <div class="solutions-grid">
+    <div class="solution-card">
+      <div class="solution-num">01</div>
+      <div class="solution-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+      </div>
+      <h3>Monitoreo continuo</h3>
+      <p>Visibilidad total de tus activos industriales en tiempo real. Dashboards configurables para cada rol operativo.</p>
+      <div class="solution-link">Explorar <span>→</span></div>
+    </div>
+    <div class="solution-card">
+      <div class="solution-num">02</div>
+      <div class="solution-icon">
+        <svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+      </div>
+      <h3>Mantenimiento predictivo</h3>
+      <p>Anticipa fallas antes de que ocurran. Algoritmos de IA que aprenden del comportamiento de tus equipos.</p>
+      <div class="solution-link">Explorar <span>→</span></div>
+    </div>
+    <div class="solution-card">
+      <div class="solution-num">03</div>
+      <div class="solution-icon">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M9 12h6M9 15h4"/></svg>
+      </div>
+      <h3>Reportería automática</h3>
+      <p>Genera reportes operativos, de cumplimiento y auditoría de forma automática y programada.</p>
+      <div class="solution-link">Explorar <span>→</span></div>
+    </div>
+    <div class="solution-card">
+      <div class="solution-num">04</div>
+      <div class="solution-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <h3>Seguridad y control de acceso</h3>
+      <p>Permisos granulares por rol, auditoría completa de acciones y cifrado de datos en tránsito y reposo.</p>
+      <div class="solution-link">Explorar <span>→</span></div>
+    </div>
+    <div class="solution-card">
+      <div class="solution-num">05</div>
+      <div class="solution-icon">
+        <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+      </div>
+      <h3>Integración de sistemas</h3>
+      <p>Conecta Dairel con tu ERP, SCADA, MES o cualquier sistema legado a través de nuestras APIs abiertas.</p>
+      <div class="solution-link">Explorar <span>→</span></div>
+    </div>
+    <div class="solution-card">
+      <div class="solution-num">06</div>
+      <div class="solution-icon">
+        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </div>
+      <h3>Gestión de energía</h3>
+      <p>Optimiza el consumo energético de tu planta con modelos de demanda y recomendaciones en tiempo real.</p>
+      <div class="solution-link">Explorar <span>→</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- INDUSTRIAS -->
+<section id="industrias">
+  <div class="industrias-layout">
+    <div>
+      <p class="section-tag">Industrias</p>
+      <h2 class="section-title">Construido para tu sector</h2>
+      <div class="industrias-list">
+        <div class="industria-item active" onclick="switchIndustria('mineria', this)">
+          <h4>Minería</h4>
+          <svg class="industria-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 10h12M10 4l6 6-6 6"/></svg>
+        </div>
+        <div class="industria-item" onclick="switchIndustria('manufactura', this)">
+          <h4>Manufactura</h4>
+          <svg class="industria-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 10h12M10 4l6 6-6 6"/></svg>
+        </div>
+        <div class="industria-item" onclick="switchIndustria('energia', this)">
+          <h4>Energía</h4>
+          <svg class="industria-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 10h12M10 4l6 6-6 6"/></svg>
+        </div>
+        <div class="industria-item" onclick="switchIndustria('agricultura', this)">
+          <h4>Agricultura</h4>
+          <svg class="industria-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 10h12M10 4l6 6-6 6"/></svg>
+        </div>
+        <div class="industria-item" onclick="switchIndustria('oil', this)">
+          <h4>Oil & Gas</h4>
+          <svg class="industria-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 10h12M10 4l6 6-6 6"/></svg>
+        </div>
+      </div>
+    </div>
+    <div class="industrias-content">
+      <div class="industria-panel active" id="panel-mineria">
+        <h3>Minería inteligente</h3>
+        <p>Monitorea en tiempo real cada etapa del proceso extractivo: desde la perforación y tronadura hasta la planta de beneficio. Dairel conecta equipos pesados, sensores ambientales y sistemas de control para una operación más segura y eficiente.</p>
+        <div class="industria-tags">
+          <span class="tag">Monitoreo de equipos</span>
+          <span class="tag">Control ambiental</span>
+          <span class="tag">Planificación de turnos</span>
+          <span class="tag">Gestión de energía</span>
+          <span class="tag">Seguridad</span>
+        </div>
+      </div>
+      <div class="industria-panel" id="panel-manufactura">
+        <h3>Manufactura conectada</h3>
+        <p>Integra líneas de producción, robots, PLC y sistemas MES en una vista unificada. Detecta cuellos de botella, optimiza tiempos de ciclo y mantén la calidad bajo control con datos de proceso en tiempo real.</p>
+        <div class="industria-tags">
+          <span class="tag">OEE en tiempo real</span>
+          <span class="tag">Control de calidad</span>
+          <span class="tag">Gestión de lotes</span>
+          <span class="tag">TPM digital</span>
+        </div>
+      </div>
+      <div class="industria-panel" id="panel-energia">
+        <h3>Gestión de energía</h3>
+        <p>Monitorea generación, transmisión y distribución con herramientas avanzadas de análisis. Optimiza el despacho, detecta pérdidas y cumple con estándares regulatorios de forma automática.</p>
+        <div class="industria-tags">
+          <span class="tag">SCADA integrado</span>
+          <span class="tag">Balance de energía</span>
+          <span class="tag">Cumplimiento regulatorio</span>
+          <span class="tag">Predicción de demanda</span>
+        </div>
+      </div>
+      <div class="industria-panel" id="panel-agricultura">
+        <h3>Agricultura de precisión</h3>
+        <p>Conecta sensores de suelo, estaciones meteorológicas, sistemas de riego y drones en una plataforma integrada. Toma decisiones basadas en datos para optimizar rendimientos y reducir costos.</p>
+        <div class="industria-tags">
+          <span class="tag">Sensores IoT agrícolas</span>
+          <span class="tag">Riego automatizado</span>
+          <span class="tag">Monitoreo climático</span>
+          <span class="tag">Trazabilidad</span>
+        </div>
+      </div>
+      <div class="industria-panel" id="panel-oil">
+        <h3>Oil & Gas</h3>
+        <p>Supervisión integral de pozos, ductos y plantas de procesamiento. Detección temprana de anomalías, gestión de integridad de activos y cumplimiento de normativas de seguridad y medio ambiente.</p>
+        <div class="industria-tags">
+          <span class="tag">Integridad de ductos</span>
+          <span class="tag">Detección de fugas</span>
+          <span class="tag">HSE digital</span>
+          <span class="tag">Gestión de pozos</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section id="stats">
+  <div class="stats-grid">
+    <div class="stat-block">
+      <div class="stat-number">+300</div>
+      <div class="stat-label">empresas industriales confían en Dairel</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-number">12M</div>
+      <div class="stat-label">puntos de datos procesados por día</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-number">99.9%</div>
+      <div class="stat-label">uptime garantizado por SLA</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-number">-35%</div>
+      <div class="stat-label">reducción promedio en costos de mantenimiento</div>
+    </div>
+  </div>
+</section>
+
+<!-- CASOS DE USO -->
+<section id="casos">
+  <div class="casos-header">
+    <div>
+      <p class="section-tag">Casos de uso</p>
+      <h2 class="section-title">Resultados reales,<br>en operaciones reales</h2>
+    </div>
+    <button class="btn-outline">Ver todos los casos</button>
+  </div>
+  <div class="casos-grid">
+    <div class="caso-card">
+      <div class="caso-industry">Minería · Chile</div>
+      <h3>Reducción de paradas no planificadas en planta concentradora</h3>
+      <p>Implementamos monitoreo continuo de 280 sensores críticos y modelos predictivos de desgaste en molinos SAG, eliminando el 78% de las paradas inesperadas.</p>
+      <div class="caso-metrics">
+        <div>
+          <div class="caso-metric-val">78%</div>
+          <div class="caso-metric-label">menos paradas</div>
+        </div>
+        <div>
+          <div class="caso-metric-val">$2.4M</div>
+          <div class="caso-metric-label">ahorros anuales</div>
+        </div>
+        <div>
+          <div class="caso-metric-val">6 sem</div>
+          <div class="caso-metric-label">tiempo de impl.</div>
+        </div>
+      </div>
+    </div>
+    <div class="caso-card">
+      <div class="caso-industry">Manufactura · México</div>
+      <h3>Optimización de OEE en línea de ensamblaje automotriz</h3>
+      <p>Conectamos 12 líneas de producción con 400+ puntos de medición, incrementando la eficiencia global del equipo y reduciendo scrap en 22%.</p>
+      <div class="caso-metrics">
+        <div>
+          <div class="caso-metric-val">+18%</div>
+          <div class="caso-metric-label">OEE mejorado</div>
+        </div>
+        <div>
+          <div class="caso-metric-val">22%</div>
+          <div class="caso-metric-label">menos scrap</div>
+        </div>
+        <div>
+          <div class="caso-metric-val">4 sem</div>
+          <div class="caso-metric-label">tiempo de impl.</div>
+        </div>
+      </div>
+    </div>
+    <div class="caso-card">
+      <div class="caso-industry">Energía · Colombia</div>
+      <h3>Gestión inteligente de red de distribución eléctrica</h3>
+      <p>Integramos 8 subestaciones y 1,200 km de red con análisis predictivo de fallas, reduciendo el tiempo de respuesta ante incidentes en 65%.</p>
+      <div class="caso-metrics">
+        <div>
+          <div class="caso-metric-val">65%</div>
+          <div class="caso-metric-label">respuesta más rápida</div>
+        </div>
+        <div>
+          <div class="caso-metric-val">99.6%</div>
+          <div class="caso-metric-label">disponibilidad</div>
+        </div>
+      </div>
+    </div>
+    <div class="caso-card">
+      <div class="caso-industry">Agricultura · Perú</div>
+      <h3>Agricultura de precisión en cultivos de espárragos</h3>
+      <p>Desplegamos 600 sensores de suelo y clima, integrando el sistema de riego con modelos de evapotranspiración para optimizar el uso del agua en 40%.</p>
+      <div class="caso-metrics">
+        <div>
+          <div class="caso-metric-val">40%</div>
+          <div class="caso-metric-label">menos agua</div>
+        </div>
+        <div>
+          <div class="caso-metric-val">+15%</div>
+          <div class="caso-metric-label">rendimiento</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EMPRESA -->
+<section id="empresa">
+  <div class="empresa-grid">
+    <div>
+      <p class="section-tag">Empresa</p>
+      <h2 class="section-title">Construimos el futuro de la operación industrial</h2>
+      <p class="section-sub">Dairel nació de la experiencia directa en planta. Somos ingenieros y desarrolladores que entendemos los desafíos reales de operar infraestructura crítica.</p>
+      <div class="empresa-values">
+        <div class="value-item">
+          <h4>Orientados a resultados</h4>
+          <p>Medimos el éxito en KPIs operativos reales, no en features desplegadas.</p>
+        </div>
+        <div class="value-item">
+          <h4>Confiabilidad primero</h4>
+          <p>Infraestructura diseñada para operaciones críticas que no pueden parar.</p>
+        </div>
+        <div class="value-item">
+          <h4>Integración profunda</h4>
+          <p>Trabajamos con los sistemas que ya tienes, sin reemplazar lo que funciona.</p>
+        </div>
+        <div class="value-item">
+          <h4>Equipo dedicado</h4>
+          <p>Ingenieros especializados disponibles durante todo el ciclo de vida.</p>
+        </div>
+      </div>
+    </div>
+    <div class="team-visual">
+      <div class="team-card">
+        <div class="team-avatar">AP</div>
+        <div class="team-name">Andrés Palomino</div>
+        <div class="team-role">CEO & Co-founder</div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">CS</div>
+        <div class="team-name">Carla Suárez</div>
+        <div class="team-role">CTO & Co-founder</div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">MV</div>
+        <div class="team-name">Martín Vega</div>
+        <div class="team-role">VP de Producto</div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">LR</div>
+        <div class="team-name">Laura Ramos</div>
+        <div class="team-role">VP de Operaciones</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="contacto-grid">
+    <div>
+      <p class="section-tag">Contacto</p>
+      <h2 class="section-title">Hablemos de tu operación</h2>
+      <div class="contacto-info">
+        <p>Cuéntanos sobre los desafíos de tu planta. Nuestro equipo de ingeniería estará listo para mostrarte cómo Dairel puede adaptarse a tu operación específica.</p>
+        <div class="contact-details">
+          <div class="contact-detail">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <span>hola@dairel.io</span>
+          </div>
+          <div class="contact-detail">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.8a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.56 3h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 5.95 5.95l.81-.81a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span>+51 1 234 5678</span>
+          </div>
+          <div class="contact-detail">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>Lima, Perú · Ciudad de México · Santiago de Chile</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nombre</label>
+          <input type="text" placeholder="Tu nombre">
+        </div>
+        <div class="form-group">
+          <label>Apellido</label>
+          <input type="text" placeholder="Tu apellido">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email corporativo</label>
+        <input type="email" placeholder="nombre@empresa.com">
+      </div>
+      <div class="form-group">
+        <label>Empresa</label>
+        <input type="text" placeholder="Nombre de tu empresa">
+      </div>
+      <div class="form-group">
+        <label>Industria</label>
+        <select>
+          <option value="">Selecciona tu industria</option>
+          <option>Minería</option>
+          <option>Manufactura</option>
+          <option>Energía</option>
+          <option>Agricultura</option>
+          <option>Oil & Gas</option>
+          <option>Otra</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Cuéntanos sobre tu operación</label>
+        <textarea placeholder="Describe brevemente los desafíos que enfrentas..."></textarea>
+      </div>
+      <button class="btn-primary" style="width: 100%; padding: 14px; font-size: 15px; border-radius: 12px;">Enviar solicitud</button>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <p class="section-tag" style="color: #999; text-align: center;">¿Listo para empezar?</p>
+  <h2 class="section-title">Transforma tus datos operativos hoy</h2>
+  <p class="section-sub">Únete a más de 300 empresas que ya optimizan sus operaciones con Dairel. Implementación en menos de 6 semanas.</p>
+  <div class="btn-group" style="justify-content: center; margin-top: 0;">
+    <button class="btn-primary">Solicitar demo gratuita</button>
+    <button class="btn-outline">Hablar con ventas</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo">Dairel</a>
+      <p>Plataforma de inteligencia operativa para la industria latinoamericana. Conecta, analiza y actúa.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Plataforma</h5>
+      <ul>
+        <li><a href="#">Monitoreo</a></li>
+        <li><a href="#">Predicción</a></li>
+        <li><a href="#">Reportes</a></li>
+        <li><a href="#">Integraciones</a></li>
+        <li><a href="#">API</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Industrias</h5>
+      <ul>
+        <li><a href="#">Minería</a></li>
+        <li><a href="#">Manufactura</a></li>
+        <li><a href="#">Energía</a></li>
+        <li><a href="#">Agricultura</a></li>
+        <li><a href="#">Oil & Gas</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Empresa</h5>
+      <ul>
+        <li><a href="#">Acerca de</a></li>
+        <li><a href="#">Equipo</a></li>
+        <li><a href="#">Carreras</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Prensa</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Soporte</h5>
+      <ul>
+        <li><a href="#">Documentación</a></li>
+        <li><a href="#">Centro de ayuda</a></li>
+        <li><a href="#">Status</a></li>
+        <li><a href="#">Contacto</a></li>
+        <li><a href="#">Privacidad</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 Dairel Technologies. Todos los derechos reservados.</p>
+    <div class="footer-socials">
+      <a href="#">LinkedIn</a>
+      <a href="#">Twitter</a>
+      <a href="#">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Chart bars
+  const bars = document.getElementById('chartBars');
+  const vals = [45, 62, 58, 71, 80, 65, 90, 78, 85, 72, 88, 95];
+  vals.forEach((v, i) => {
+    const bar = document.createElement('div');
+    bar.className = 'chart-bar' + (i === 11 ? ' active' : '');
+    bar.style.height = v + '%';
+    bars.appendChild(bar);
+  });
+
+  // Industry tabs
+  function switchIndustria(id, el) {
+    document.querySelectorAll('.industria-item').forEach(i => i.classList.remove('active'));
+    document.querySelectorAll('.industria-panel').forEach(p => p.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById('panel-' + id).classList.add('active');
+  }
+
+  // Nav scroll effect
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    if (window.scrollY > 20) {
+      nav.style.background = 'rgba(12,12,12,0.95)';
+    } else {
+      nav.style.background = 'rgba(12,12,12,0.85)';
+    }
+  });
+</script>
+</body>
+</html>
